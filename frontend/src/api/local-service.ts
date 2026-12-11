@@ -2,6 +2,7 @@ import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows } from '@/data/local-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult } from '@/data/types'
 import { domainFor } from '@/domain'
+import { resetRecheckLedger } from '@/domain/recheck'
 import { calculateModuleSecurityScores, analyzeSecurityTrends, detectThreatCategories, generateSecurityReport, type ModuleSecurityScore, type SecurityTrend, type ThreatCategoryBreakdown } from '@/domain/analysis'
 
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
@@ -146,7 +147,7 @@ export function batchConfirmAll(): { results: { key: string; name: string; confi
   return { results }
 }
 
-export function batchResetAll(): void { for (const meta of MODULE_BY_KEY.values()) resetRows(meta.key) }
+export function batchResetAll(): void { for (const meta of MODULE_BY_KEY.values()) resetRows(meta.key); resetRecheckLedger() }
 
 export function downloadCrossModuleCsv(): void {
   const data = allRows(); const header = ['模块', 'ID', '状态', '安全判定', '异常']

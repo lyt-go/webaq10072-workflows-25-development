@@ -6,8 +6,8 @@ export const NAME = '白名单项'
 export const OPERATION_TERM = "确认白名单"
 export const FIELDS = ["标签名称", "允许属性", "匹配模式", "稿件标识", "经手编辑", "登记日期", "备注"]
 export const REQUIRED_FIELDS = ["标签名称", "允许属性", "匹配模式"]
-export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
-export const ACTION_RULES: Record<string, string> = {"确认白名单": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
+export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回", "已停用"]
+export const ACTION_RULES: Record<string, string> = {"确认白名单": "已确认", "提交确认": "待确认", "撤回记录": "已撤回", "停用": "已停用"}
 
 const ALLOWED_TAGS = ['a','abbr','article','b','blockquote','br','caption','cite','code','col','colgroup','dd','del','details','dfn','div','dl','dt','em','fieldset','figcaption','figure','footer','h1','h2','h3','h4','h5','h6','header','hgroup','hr','i','img','ins','kbd','li','main','mark','menu','nav','ol','p','pre','q','rp','rt','ruby','s','samp','section','small','span','strong','sub','summary','sup','table','tbody','td','th','thead','time','tr','u','ul','var','wbr']
 const ALLOWED_ATTRS = ['href','src','alt','title','class','id','style','width','height','target','rel','type','data-*','aria-*','role','lang','dir','tabindex','hidden','disabled','checked','selected','readonly','placeholder','maxlength','min','max','step','pattern','autocomplete']

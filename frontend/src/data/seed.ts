@@ -210,3 +210,20 @@ appendExtra()
     { id:7,status:'已确认',pending:false,abnormal:false,'属性名称':'data-href','属性值':'javascript:void(0)','安全判定':'危险','稿件标识':'DOC-114','经手编辑':'赵审核','登记日期':'2026-11-05','备注':'data属性含js协议' },
   )
 }
+
+// 纸品稿 strong/title 停用 → 净化复核场景（白名单停用办理的示例数据）
+{
+  const tx = SEED_ROWS
+  tx.whitelist?.push(
+    { id:901,status:'已确认',pending:false,abnormal:false,'标签名称':'strong','允许属性':'title','匹配模式':'*','稿件标识':'纸品稿','经手编辑':'林纸品','登记日期':'2026-11-20','备注':'纸品稿 strong/title 许可第一条，与902等效' },
+    { id:902,status:'已确认',pending:false,abnormal:false,'标签名称':'strong','允许属性':'title','匹配模式':'*','稿件标识':'纸品稿','经手编辑':'林纸品','登记日期':'2026-11-20','备注':'纸品稿 strong/title 许可第二条，本稿最后一条同样许可' },
+    { id:903,status:'已确认',pending:false,abnormal:false,'标签名称':'strong','允许属性':'aria-label','匹配模式':'*','稿件标识':'纸品稿','经手编辑':'林纸品','登记日期':'2026-11-21','备注':'纸品稿 strong/aria-label 许可，不算 strong/title 的等效替代' },
+    { id:904,status:'已确认',pending:false,abnormal:false,'标签名称':'strong','允许属性':'title','匹配模式':'*','稿件标识':'木作稿','经手编辑':'周木作','登记日期':'2026-11-21','备注':'别的稿件（木作稿）自己的 strong/title 许可，不跨稿件替代' },
+  )
+  tx.sanitize?.push(
+    { id:901,status:'已确认',pending:false,abnormal:false,'输入片段':'纸品领用表：<strong title="领用说明">按单领用、签字确认</strong>','命中规则':'WHITELIST_STRONG_TITLE','净化结果':'纸品领用表：<strong title="领用说明">按单领用、签字确认</strong>','稿件标识':'纸品稿','经手编辑':'林纸品','登记日期':'2026-12-01','备注':'纸品稿·领用表，依靠 strong/title 许可确认的领用说明' },
+    { id:902,status:'已确认',pending:false,abnormal:false,'输入片段':'纸品盘点表：<strong title="盘点说明">账实核对、逐项登记</strong>','命中规则':'WHITELIST_STRONG_TITLE','净化结果':'纸品盘点表：<strong title="盘点说明">账实核对、逐项登记</strong>','稿件标识':'纸品稿','经手编辑':'林纸品','登记日期':'2026-12-01','备注':'纸品稿·盘点表，依靠 strong/title 许可确认的盘点说明' },
+    { id:903,status:'已确认',pending:false,abnormal:false,'输入片段':'纸品无障碍说明：<strong aria-label="无障碍提示">聚焦后朗读领用流程</strong>','命中规则':'WHITELIST_STRONG_ARIA','净化结果':'纸品无障碍说明：<strong aria-label="无障碍提示">聚焦后朗读领用流程</strong>','稿件标识':'纸品稿','经手编辑':'林纸品','登记日期':'2026-12-02','备注':'纸品稿·aria-label 片段，依靠 strong/aria-label 许可确认，不属 strong/title 重核范围' },
+    { id:904,status:'已确认',pending:false,abnormal:false,'输入片段':'木作稿领用说明：<strong title="木作领用说明">木作稿自己的 strong/title</strong>','命中规则':'WHITELIST_STRONG_TITLE','净化结果':'木作稿领用说明：<strong title="木作领用说明">木作稿自己的 strong/title</strong>','稿件标识':'木作稿','经手编辑':'周木作','登记日期':'2026-12-02','备注':'别的稿件·木作稿 strong/title，跨稿件不算纸品稿替代' },
+  )
+}

@@ -7,6 +7,7 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'overview', component: Overview },
+    { path: '/recheck', name: 'recheck-desk', component: () => import('@/views/RecheckDesk.vue') },
     { path: '/handover/materials', name: 'handover-materials', component: () => import('@/views/MaterialDesk.vue') },
     { path: '/handover/desk', name: 'handover-desk', component: () => import('@/views/HandoverDesk.vue') },
     { path: '/handover/published', name: 'handover-published', component: () => import('@/views/PublishedMaterial.vue') },
